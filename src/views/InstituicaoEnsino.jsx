@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { FaTrash } from 'react-icons/fa';
 
@@ -79,10 +78,7 @@ function InstituicaoEnsino() {
 
   // Obtém municípios sem repetições e em ordem alfabética
   const municipios = [...new Set(
-    instituicoes
-      .map((instituicao) => instituicao.no_municipio)
-      .filter(Boolean)
-  )].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    instituicoes.map((instituicao) => instituicao.no_municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
   // Aplica os filtros de pesquisa e município
   const instituicoesFiltradas = instituicoes.filter((instituicao) => {
@@ -109,16 +105,14 @@ function InstituicaoEnsino() {
     instituicoesOrdenadas.length / itensPorPagina
   );
 
-  // Corrige a paginação caso uma página deixe de existir
-  // após a exclusão de uma instituição
-  useEffect(() => {
-    if (paginaAtual > Math.max(1, totalPaginas)) {
-      setPaginaAtual(Math.max(1, totalPaginas));
-    }
-  }, [paginaAtual, totalPaginas]);
+  // Garante que a página exibida seja válida
+  const paginaValida = Math.min(
+    paginaAtual,
+    Math.max(1, totalPaginas)
+  );
 
   // Define o intervalo de instituições da página atual
-  const indiceInicial = (paginaAtual - 1) * itensPorPagina;
+  const indiceInicial = (paginaValida - 1) * itensPorPagina;
   const indiceFinal = indiceInicial + itensPorPagina;
 
   // Seleciona somente as instituições da página atual
@@ -292,23 +286,23 @@ function InstituicaoEnsino() {
             <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-4">
 
               <p className="text-secondary mb-0">
-                Página {paginaAtual} de {totalPaginas}
+                Página {paginaValida} de {totalPaginas}
               </p>
 
               <div className="d-flex gap-2">
 
                 <button
                   className="btn btn-outline-primary"
-                  disabled={paginaAtual === 1}
-                  onClick={() => setPaginaAtual(paginaAtual - 1)}
+                  disabled={paginaValida === 1}
+                  onClick={() => setPaginaAtual(paginaValida - 1)}
                 >
                   Anterior
                 </button>
 
                 <button
                   className="btn btn-outline-primary"
-                  disabled={paginaAtual >= totalPaginas}
-                  onClick={() => setPaginaAtual(paginaAtual + 1)}
+                  disabled={paginaValida >= totalPaginas}
+                  onClick={() => setPaginaAtual(paginaValida + 1)}
                 >
                   Próxima
                 </button>

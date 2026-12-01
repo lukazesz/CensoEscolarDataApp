@@ -1,0 +1,9 @@
+ .gitignore                                         |      1 [32m+[m
+ db.json                                            | 135388 [32m++++++++++++++++++[m
+ gerar-db.cjs                                       |     27 [32m+[m
+ package-lock.json                                  |    556 [32m+[m
+ package.json                                       |      2 [32m+[m
+ src/App.jsx                                        |     17 [32m+[m[31m-[m
+ src/{pages => views}/Home.jsx                      |      0
+ .../InstituicaoEnsino.jsx}                         |    151 [32m+[m[31m-[m
+ 8 files changed, 136118 insertions(+), 24 deletions(-)

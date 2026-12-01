@@ -28057,30 +28057,6 @@
       "id": "25071491"
     },
     {
-      "no_entidade": "COLEGIO WALFREDO SIQUEIRA LUNA",
-      "co_entidade": 25071513,
-      "no_uf": "Paraíba",
-      "sg_uf": "PB",
-      "co_uf": 25,
-      "no_municipio": "Campina Grande",
-      "co_municipio": 2504009,
-      "no_regiao_geog_interm": "Campina Grande",
-      "co_regiao_geog_interm": 2502,
-      "no_regiao_geog_imed": "Campina Grande",
-      "co_regiao_geog_imed": 250005,
-      "nu_ano_censo": 2025,
-      "no_regiao": "Nordeste",
-      "co_regiao": 2,
-      "qt_mat_bas": 1762,
-      "qt_mat_inf": 263,
-      "qt_mat_fund": 1323,
-      "qt_mat_med": 176,
-      "qt_mat_prof": 0,
-      "qt_mat_eja": 0,
-      "qt_mat_esp": 12,
-      "id": "25071513"
-    },
-    {
       "no_entidade": "FRIDESTILMA DA SILVA SANTOS",
       "co_entidade": 25071521,
       "no_uf": "Paraíba",
@@ -135384,5 +135360,6 @@
       "qt_mat_esp": 8,
       "id": "25127381"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
