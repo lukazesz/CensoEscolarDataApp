@@ -1,83 +1,141 @@
-# CensoEscolarWeb
+# Censo Escolar Web — Atividade 5
 
 ## Sobre o projeto
 
-O **CensoEscolarWeb** é uma aplicação web desenvolvida com React e Vite, com o objetivo de apresentar e facilitar a visualização de dados do Censo Escolar 2025 referentes às instituições de ensino do estado da Paraíba.
+O CensoEscolarWeb é uma aplicação web desenvolvida para a disciplina de Programação Web I do curso de Tecnologia em Sistemas para Internet (TSI), do IFPB — Campus Guarabira.
 
-O projeto utiliza dados extraídos e organizados em formato JSON para apresentar informações educacionais de maneira clara, intuitiva e acessível, permitindo consultar instituições, visualizar indicadores e identificar aquelas com maior número de matrículas na educação básica.
+O projeto tem como objetivo disponibilizar uma interface para consulta e gerenciamento de instituições de ensino, utilizando como base os dados do Censo Escolar 2025.
 
-## Funcionalidades
-
-- **Página inicial:** apresentação do projeto, carrossel de imagens e indicadores gerais da educação na Paraíba.
-- **Estatísticas educacionais:** exibição de informações como quantidade de instituições, matrículas na educação básica, municípios atendidos e matrículas no ensino fundamental.
-- **Ranking de instituições:** classificação das instituições de ensino de acordo com o número de matrículas, em ordem decrescente.
-- **Pesquisa de instituições:** busca por instituições utilizando seus nomes.
-- **Filtro por município:** possibilidade de filtrar as instituições de acordo com o município.
-- **Paginação:** navegação entre os resultados encontrados, permitindo consultar todas as instituições cadastradas.
+Nesta etapa, foi realizada a integração com o projeto CensoEscolarDataPy, utilizando uma API REST simulada através do JSON Server.
 
 ## Tecnologias utilizadas
 
-- [React](https://react.dev/) — biblioteca utilizada para construção da interface.
-- [Vite](https://vite.dev/) — ferramenta de desenvolvimento e construção da aplicação.
-- [JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript) — linguagem utilizada na implementação das funcionalidades.
-- [Bootstrap](https://getbootstrap.com/) — framework utilizado para estilização e responsividade.
-- **JSON** — formato utilizado para armazenamento e disponibilização dos dados educacionais.
+- React
+- JavaScript
+- Vite
+- Bootstrap
+- React Bootstrap
+- React Router DOM
+- React Icons
+- JSON Server (backend)
+- ESLint
+- Git e GitHub
 
-## Organização dos dados
+## Funcionalidades
 
-Os dados utilizados na aplicação são referentes ao Censo Escolar 2025, com informações das instituições de ensino localizadas no estado da Paraíba.
+- Página inicial com carrossel e indicadores educacionais.
+- Consulta de instituições de ensino.
+- Pesquisa pelo nome da instituição.
+- Filtragem por município.
+- Ordenação pela quantidade de matrículas.
+- Paginação dos resultados.
+- Cadastro de instituições através de um modal.
+- Edição de instituições cadastradas.
+- Exclusão de instituições.
+- Seleção dinâmica de UFs e municípios.
+- Preenchimento automático dos códigos geográficos.
+- Validação dos dados do formulário.
+- Integração com a API REST.
 
-Entre os principais campos utilizados estão:
+## Arquitetura do projeto
 
-- Nome e código da instituição;
-- Município e código do município;
-- Unidade federativa;
-- Número total de matrículas na educação básica;
-- Quantidade de matrículas por etapa e modalidade de ensino.
+A aplicação está organizada em dois repositórios:
+
+**CensoEscolarWeb:** responsável pela interface, interação com o usuário, formulários, filtros, paginação e apresentação dos dados.
+
+**CensoEscolarDataPy:** responsável pelo processamento, armazenamento e disponibilização dos dados através do JSON Server.
+
+A comunicação entre os projetos ocorre através de requisições HTTP.
+
+## Métodos HTTP utilizados
+
+| Método | Finalidade |
+|---|---|
+| GET | Consultar registros |
+| POST | Cadastrar instituições |
+| PATCH | Atualizar instituições |
+| DELETE | Excluir instituições |
+
+## Endpoints da API
+
+| Endpoint | Finalidade |
+|---|---|
+| /instituicoesensino | Listagem e cadastro de instituições |
+| /instituicoesensino/:id | Edição e exclusão de instituições |
+| /estados | Listagem das unidades federativas |
+| /municipios | Listagem dos municípios |
+| /municipios?uf_id=25 | Listagem dos municípios da Paraíba |
 
 ## Como executar o projeto
 
-### Pré-requisitos
+É necessário possuir o Node.js, o npm e o Git instalados.
 
-- Node.js instalado;
-- npm instalado.
+### 1. Configurando o backend
 
-### Instalação
-
-Clone o repositório:
+Clonando o repositório CensoEscolarDataPy:
 
 ```bash
-git clone https://github.com/lukazesz/CensoEscolarDataApp.git
-```
-
-Entre na pasta do projeto:
-
-```bash
-cd CensoEscolarWeb
-```
-
-Instale as dependências:
-
-```bash
+git clone -b atividade5 https://github.com/lukazesz/CensoEscolarDataPy.git
+cd CensoEscolarDataPy
 npm install
+npm start
 ```
 
-Execute a aplicação:
+A API estará disponível em:
+
+http://localhost:5000
+
+### 2. Configurando o frontend
+
+Em outro terminal, clonando o repositório CensoEscolarWeb:
 
 ```bash
+git clone -b atividade5 https://github.com/lukazesz/CensoEscolarDataApp.git CensoEscolarWeb
+cd CensoEscolarWeb
+npm install
 npm run dev
 ```
 
-Acesse o endereço disponibilizado pelo Vite no terminal, geralmente:
+A aplicação estará disponível, por padrão, em:
 
-```text
 http://localhost:5173
+
+Os dois projetos devem permanecer em execução simultaneamente.
+
+## Melhorias implementadas na Atividade 5
+
+- Centralização dos dados no CensoEscolarDataPy.
+- Implementação das operações CRUD.
+- Utilização de um único formulário para cadastro e edição.
+- Utilização de um handleChange compartilhado.
+- Integração dos dados de UFs e municípios.
+- Centralização das requisições HTTP no arquivo api.js.
+- Remoção dos arquivos redundantes do frontend.
+- Integração dos indicadores da página inicial com a API.
+- Correção das vulnerabilidades identificadas nas dependências.
+- Redução do tamanho do bundle JavaScript em aproximadamente 87,46%.
+
+## Validação do projeto
+
+Foram utilizados os seguintes comandos para verificar a qualidade do código, a compilação e as dependências:
+
+```bash
+npm run lint
+npm run build
+npm audit
 ```
 
-## Objetivo acadêmico
+Durante a validação final, o projeto apresentou compilação bem-sucedida, nenhum erro no ESLint e nenhuma vulnerabilidade identificada pelo npm audit.
 
-Este projeto foi desenvolvido como atividade acadêmica da disciplina de Programação Web, com o propósito de aplicar conhecimentos de desenvolvimento de interfaces utilizando React, manipulação de dados JSON, componentes, estados, filtros, ordenação e paginação.
+## Repositórios
 
----
+- [CensoEscolarWeb — Atividade 5](https://github.com/lukazesz/CensoEscolarDataApp/tree/atividade5)
+- [CensoEscolarDataPy — Atividade 5](https://github.com/lukazesz/CensoEscolarDataPy/tree/atividade5)
 
-**CensoEscolarWeb — Visualização dos dados do Censo Escolar 2025 da Paraíba.**
+## Autor
+
+Lucas da Silva Santos
+
+Tecnologia em Sistemas para Internet
+
+IFPB — Campus Guarabira
