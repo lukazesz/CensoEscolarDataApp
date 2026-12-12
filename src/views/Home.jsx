@@ -1,33 +1,69 @@
-import instituicoesData from '../datasets/instituicoes_pb_2025.json';
+import { useState, useEffect } from 'react';
+import { listarInstituicoes } from '../services/api';
 
 function Home() {
+  // Armazenando os dados recebidos da API e o estado da consulta
+  const [dados, setDados] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState('');
 
-  // Garante que estamos trabalhando com um array
-  const instituicoes = Array.isArray(instituicoesData)
-    ? instituicoesData
-    : instituicoesData.data || [];
+  // Buscando as instituições ao carregar a página
+  useEffect(() => {
+    let ativo = true;
 
-  // Calcula o total de instituições
+    async function carregarInstituicoes() {
+      try {
+        const resposta = await listarInstituicoes();
+        if (!Array.isArray(resposta)) {
+          throw new Error('Formato de dados inesperado.');
+        }
+        if (ativo) setDados(resposta);
+      } catch (erro) {
+        console.error('Erro ao carregar indicadores:', erro);
+        if (ativo) setErro('Não foi possível carregar os indicadores. Verifique se a API está em execução.');
+      } finally {
+        if (ativo) setCarregando(false);
+      }
+    }
+
+    carregarInstituicoes();
+
+    // Evitando atualizações de estado após sair da página
+    return () => { ativo = false; };
+  }, []);
+
+  // Filtrando os registros da Paraíba referentes ao Censo Escolar 2025
+  const instituicoes = dados.filter(instituicao =>
+    Number(instituicao.co_uf) === 25 && Number(instituicao.nu_ano_censo) === 2025
+  );
+
+  // Calculando o total de instituições
   const totalInstituicoes = instituicoes.length;
 
-  // Calcula o total de matrículas da educação básica
+  // Calculando o total de matrículas da educação básica
   const totalMatriculas = instituicoes.reduce(
     (total, instituicao) => total + (Number(instituicao.qt_mat_bas) || 0),
     0
   );
 
-  // Identifica os municípios sem repetições
+  // Identificando os municípios sem repetições
   const totalMunicipios = new Set(
-    instituicoes.map(instituicao => instituicao.co_municipio)
+    instituicoes.map(instituicao => instituicao.co_municipio).filter(Boolean).map(Number)
   ).size;
 
-  // Calcula o total de matrículas do ensino fundamental
+  // Calculando o total de matrículas do ensino fundamental
   const totalFundamental = instituicoes.reduce(
     (total, instituicao) => total + (Number(instituicao.qt_mat_fund) || 0),
     0
   );
 
-  // Formata os números no padrão brasileiro
+  // Verificando se existem registros sem a quantidade de matrículas do fundamental
+  const fundamentalIncompleto = instituicoes.some(instituicao =>
+    instituicao.qt_mat_fund == null || instituicao.qt_mat_fund === '' ||
+    !Number.isFinite(Number(instituicao.qt_mat_fund))
+  );
+
+  // Formatando os números no padrão brasileiro
   const formatarNumero = (valor) => {
     return valor.toLocaleString('pt-BR');
   };
@@ -35,7 +71,7 @@ function Home() {
   return (
     <main>
 
-      {/* Apresentação */}
+      {/* Apresentando o projeto */}
       <section className="container py-5 text-center">
         <h1 className="display-4 fw-bold">
           Censo Escolar 2025
@@ -46,7 +82,7 @@ function Home() {
         </p>
       </section>
 
-      {/* Carrossel */}
+      {/* Exibindo o carrossel */}
       <section className="container mb-5">
 
         <div
@@ -144,7 +180,7 @@ function Home() {
         </div>
       </section>
 
-      {/* Cartões de informações */}
+      {/* Exibindo os cartões de informações */}
       <section className="container pb-5">
 
         <div className="text-center mb-4">
@@ -154,6 +190,12 @@ function Home() {
           </p>
         </div>
 
+        {/* Informando o andamento da consulta ou possíveis erros */}
+        {carregando ? (
+          <p className="text-center text-secondary" role="status">Carregando indicadores...</p>
+        ) : erro ? (
+          <div className="alert alert-danger" role="alert">{erro}</div>
+        ) : (
         <div className="row g-4">
 
           <div className="col-12 col-sm-6 col-lg-3">
@@ -207,12 +249,19 @@ function Home() {
 
                 <h2 className="fw-bold text-primary">
                   {formatarNumero(totalFundamental)}
+                  {fundamentalIncompleto && "*"}
                 </h2>
               </div>
             </div>
           </div>
 
         </div>
+        )}
+        {!carregando && !erro && fundamentalIncompleto && (
+          <p className="text-secondary small mt-3 mb-0">
+            * Total parcial: existem instituições sem informação de matrículas no ensino fundamental.
+          </p>
+        )}
       </section>
 
     </main>
